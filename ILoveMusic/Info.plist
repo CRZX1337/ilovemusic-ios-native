@@ -26,8 +26,6 @@
 		<key>UIColorName</key>
 		<string></string>
 	</dict>
-	<key>UIRequiresFullScreen</key>
-	<false/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>UISupportedInterfaceOrientations</key>

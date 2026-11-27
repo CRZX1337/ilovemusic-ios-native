@@ -38,13 +38,12 @@ extension View {
             self
                 .background(shape.fill(Color(hex: "#1B1D21")))
                 .overlay(shape.strokeBorder(Theme.hairline, lineWidth: 1))
+        } else if let tint {
+            self.glassEffect(Glass.regular.tint(tint.opacity(0.35)), in: shape)
+        } else if interactive {
+            self.glassEffect(Glass.regular.interactive(), in: shape)
         } else {
-            let glass: Glass = {
-                var base = Glass.regular
-                if let tint { base = base.tint(tint.opacity(0.35)) }
-                return interactive ? base.interactive() : base
-            }()
-            self.glassEffect(glass, in: shape)
+            self.glassEffect(Glass.regular, in: shape)
         }
     }
 }

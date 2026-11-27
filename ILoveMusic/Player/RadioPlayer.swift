@@ -35,6 +35,7 @@ final class RadioPlayer {
     private var monitorTask: Task<Void, Never>?
     private var metadataTask: Task<Void, Never>?
     private var interruptionTask: Task<Void, Never>?
+    private var resumptionTask: Task<Void, Never>?
 
     var isPlaying: Bool { status.isPlaying }
     var isBusy: Bool { status == .loading }
@@ -278,16 +279,21 @@ final class RadioPlayer {
     }
 
     private func observeInterruptions() {
+        let session = AVAudioSession.sharedInstance()
         interruptionTask = Task { [weak self] in
-            for await note in NotificationCenter.default.notifications(named: AVAudioSession.interruptionNotification) {
-                guard let self,
-                      let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-                      let type = AVAudioSession.InterruptionType(rawValue: raw) else { continue }
-                await MainActor.run {
-                    if type == .began {
-                        self.pause()
-                    }
-                }
+            for await note in NotificationCenter.default.notifications(named: AVAudioSession.didBecomeInactiveNotification, object: session) {
+                guard let self else { return }
+                let context = note.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
+                guard context?.source != .app else { continue }
+                await MainActor.run { self.pause() }
+            }
+        }
+        resumptionTask = Task { [weak self] in
+            for await note in NotificationCenter.default.notifications(named: AVAudioSession.resumptionRecommendationNotification, object: session) {
+                guard let self else { return }
+                let context = note.userInfo?[AVAudioSession.resumptionContextKey] as? AVAudioSession.ResumptionContext
+                guard context?.recommendation == .shouldResume else { continue }
+                await MainActor.run { self.resumeIfPossible() }
             }
         }
     }
