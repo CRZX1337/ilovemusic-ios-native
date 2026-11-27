@@ -32,12 +32,12 @@ enum Theme {
 
 extension View {
     /// Liquid Glass with an opaque fallback for Reduce Transparency.
-    func glassSurface(reduceTransparency: Bool, tint: Color? = nil, interactive: Bool = true, shape: some Shape = Capsule()) -> some View {
+    func glassSurface(reduceTransparency: Bool, tint: Color? = nil, interactive: Bool = true, shape: some InsettableShape = Capsule()) -> some View {
         modifier(GlassSurfaceModifier(reduceTransparency: reduceTransparency, tint: tint, interactive: interactive, shape: shape))
     }
 }
 
-private struct GlassSurfaceModifier<S: Shape>: ViewModifier {
+private struct GlassSurfaceModifier<S: InsettableShape>: ViewModifier {
     let reduceTransparency: Bool
     let tint: Color?
     let interactive: Bool
