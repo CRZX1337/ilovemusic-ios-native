@@ -32,18 +32,33 @@ enum Theme {
 
 extension View {
     /// Liquid Glass with an opaque fallback for Reduce Transparency.
-    @ViewBuilder
     func glassSurface(reduceTransparency: Bool, tint: Color? = nil, interactive: Bool = true, shape: some Shape = Capsule()) -> some View {
+        modifier(GlassSurfaceModifier(reduceTransparency: reduceTransparency, tint: tint, interactive: interactive, shape: shape))
+    }
+}
+
+private struct GlassSurfaceModifier<S: Shape>: ViewModifier {
+    let reduceTransparency: Bool
+    let tint: Color?
+    let interactive: Bool
+    let shape: S
+
+    private var glassStyle: Glass {
+        var base: Glass = tint.map { Glass.regular.tint($0.opacity(0.35)) } ?? Glass.regular
+        if interactive {
+            base = base.interactive()
+        }
+        return base
+    }
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
         if reduceTransparency {
-            self
+            content
                 .background(shape.fill(Color(hex: "#1B1D21")))
                 .overlay(shape.strokeBorder(Theme.hairline, lineWidth: 1))
-        } else if let tint {
-            self.glassEffect(Glass.regular.tint(tint.opacity(0.35)), in: shape)
-        } else if interactive {
-            self.glassEffect(Glass.regular.interactive(), in: shape)
         } else {
-            self.glassEffect(Glass.regular, in: shape)
+            content.glassEffect(glassStyle, in: shape)
         }
     }
 }
