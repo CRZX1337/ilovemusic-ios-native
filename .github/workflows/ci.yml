@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for iOS Simulator
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          set -o pipefail
+          xcodebuild \
+            -project ILoveMusic.xcodeproj \
+            -scheme ILoveMusic \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee out/build.log
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: |
+            build/Build/Products/Debug-iphonesimulator/ILoveMusic.app
+            out/build.log
+          if-no-files-found: error
+
+  screenshots:
+    name: Simulator screenshots
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download app
+        uses: actions/download-artifact@v4
+        with:
+          name: app
+          path: artifact
+
+      - name: Boot simulator
+        id: sim
+        run: |
+          set -euo pipefail
+          UDID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
+          test -n "$UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+
+      - name: Install
+        run: |
+          set -euo pipefail
+          APP="$(find artifact -maxdepth 3 -name 'ILoveMusic.app' -print -quit)"
+          test -d "$APP"
+          xcrun simctl install "${{ steps.sim.outputs.udid }}" "$APP"
+
+      - name: Capture screens
+        run: |
+          set -euo pipefail
+          UDID="${{ steps.sim.outputs.udid }}"
+          mkdir -p screenshots
+          shot() {
+            xcrun simctl terminate "$UDID" de.crzx.ilovemusic || true
+            xcrun simctl launch "$UDID" de.crzx.ilovemusic "$@" >/dev/null
+            sleep 5
+            xcrun simctl io "$UDID" screenshot "screenshots/$1-short.png" 2>/dev/null || true
+          }
+          xcrun simctl terminate "$UDID" de.crzx.ilovemusic || true
+          xcrun simctl launch "$UDID" de.crzx.ilovemusic -startTab stations >/dev/null
+          sleep 5
+          xcrun simctl io "$UDID" screenshot screenshots/01-stations.png
+
+          xcrun simctl terminate "$UDID" de.crzx.ilovemusic || true
+          xcrun simctl launch "$UDID" de.crzx.ilovemusic -startTab favorites -seedFavorites 1 -demoPlayer 1 >/dev/null
+          sleep 6
+          xcrun simctl io "$UDID" screenshot screenshots/02-favorites.png
+
+          xcrun simctl terminate "$UDID" de.crzx.ilovemusic || true
+          xcrun simctl launch "$UDID" de.crzx.ilovemusic -demoPlayer 1 -openPlayer 1 >/dev/null
+          sleep 8
+          xcrun simctl io "$UDID" screenshot screenshots/03-player.png
+
+          xcrun simctl terminate "$UDID" de.crzx.ilovemusic || true
+          xcrun simctl launch "$UDID" de.crzx.ilovemusic -startTab search >/dev/null
+          sleep 5
+          xcrun simctl io "$UDID" screenshot screenshots/04-search.png
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-screenshots
+          path: screenshots
+          if-no-files-found: error
