@@ -31,6 +31,9 @@ final class RadioPlayer {
 
     var favorites: FavoritesStore?
 
+    private(set) var sleepTimerEndsAt: Date?
+    private var sleepTask: Task<Void, Never>?
+
     private let player = AVPlayer()
     private var monitorTask: Task<Void, Never>?
     private var metadataTask: Task<Void, Never>?
@@ -111,6 +114,7 @@ final class RadioPlayer {
         coverURL = nil
         status = .idle
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        cancelSleepTimer()
         AudioSessionController.deactivate()
     }
 
@@ -126,6 +130,28 @@ final class RadioPlayer {
         guard let current, let favorites else { return }
         favorites.toggle(current)
         rebuildNowPlaying()
+    }
+
+    // MARK: - Sleep timer
+
+    func startSleepTimer(minutes: Int) {
+        sleepTask?.cancel()
+        sleepTimerEndsAt = Date().addingTimeInterval(Double(minutes) * 60)
+        sleepTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(minutes * 60))
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                guard let self else { return }
+                self.sleepTimerEndsAt = nil
+                self.pause()
+            }
+        }
+    }
+
+    func cancelSleepTimer() {
+        sleepTask?.cancel()
+        sleepTask = nil
+        sleepTimerEndsAt = nil
     }
 
     private func step(by offset: Int) {

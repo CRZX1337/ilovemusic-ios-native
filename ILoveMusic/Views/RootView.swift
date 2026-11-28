@@ -39,9 +39,11 @@ struct RootView: View {
             }
 
             if isExpanded, let station = player.current {
-                PlayerView(station: station, isExpanded: $isExpanded, namespace: playerNamespace)
-                    .transition(.opacity)
-                    .zIndex(2)
+                PlayerView(station: station, isExpanded: $isExpanded, namespace: playerNamespace) {
+                    tab = .stations
+                }
+                .transition(.opacity)
+                .zIndex(2)
             }
         }
         .animation(Theme.softSpring, value: isExpanded)
@@ -71,6 +73,10 @@ struct RootView: View {
         }
         if LaunchOptions.contains("-demoPlayer"), let station = StationLibrary.all.first {
             player.play(station)
+            if let delay = LaunchOptions.value("-pauseAfter"), let seconds = Double(delay) {
+                try? await Task.sleep(for: .seconds(seconds))
+                player.pause()
+            }
             if LaunchOptions.value("-openPlayer") == "1" {
                 try? await Task.sleep(for: .milliseconds(1400))
                 withAnimation(Theme.softSpring) { isExpanded = true }
