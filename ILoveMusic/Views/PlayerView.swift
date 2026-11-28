@@ -59,6 +59,11 @@ struct PlayerView: View {
             }
         }
         .task(id: paletteKey) { await loadPalette() }
+        .task {
+            guard LaunchOptions.contains("-stationList") else { return }
+            try? await Task.sleep(for: .milliseconds(900))
+            showStationList = true
+        }
         .accessibilityAddTraits(.isModal)
     }
 

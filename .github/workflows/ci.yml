@@ -83,6 +83,10 @@ jobs:
           sleep 9
           xcrun simctl io "$UDID" screenshot screenshots/03b-player-paused.png
 
+          launch -demoPlayer 1 -openPlayer 1 -stationList 1
+          sleep 10
+          xcrun simctl io "$UDID" screenshot screenshots/03c-station-list.png
+
           launch -startTab search
           sleep 6
           xcrun simctl io "$UDID" screenshot screenshots/04-search.png

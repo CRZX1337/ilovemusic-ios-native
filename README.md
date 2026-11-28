@@ -44,3 +44,12 @@ Launch arguments for deterministic screens: `-startTab stations|favorites|search
 - Screens captured by CI: stations, favorites, full player, search, mini player, light mode,
   largest accessibility text size, Reduce Transparency.
 - Not verified in CI: real-device audio, lock screen / Control Center artwork, CarPlay.
+
+## Round 2 notes
+
+- Logos are scraped per channel page (`/fileadmin/user_upload/…440x440.jpg`) and only the URLs are
+  committed. `LogoStore` caches in memory (NSCache) and on disk (Caches/station-logos).
+- Volume row drives the *system* volume through a hidden `MPVolumeView` and reads
+  `AVAudioSession.outputVolume` via KVO, so hardware keys stay in sync.
+- Player mesh colours are derived from the artwork pixels (`PaletteExtractor`) and crossfade on
+  track change; Reduce Transparency falls back to an opaque canvas.
