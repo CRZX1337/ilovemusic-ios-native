@@ -33,3 +33,14 @@ xcodebuild -project ILoveMusic.xcodeproj -scheme ILoveMusic \
 
 Launch arguments for deterministic screens: `-startTab stations|favorites|search`,
 `-seedFavorites 1`, `-demoPlayer 1`, `-openPlayer 1`.
+
+## Notes from the build
+
+- iOS 27 APIs used: `AVAudioSession.didBecomeInactiveNotification` /
+  `resumptionRecommendationNotification` (interruption handling), plus the Liquid Glass APIs
+  introduced in iOS 26 that are unchanged in 27. No iOS 26 fallback path was needed.
+- Metadata endpoint: `playlist.php` returns artist/title/cover per `channel_id`; polling it is the
+  only way to get the current track because the MP3 streams do not carry ICY metadata.
+- Screens captured by CI: stations, favorites, full player, search, mini player, light mode,
+  largest accessibility text size, Reduce Transparency.
+- Not verified in CI: real-device audio, lock screen / Control Center artwork, CarPlay.
