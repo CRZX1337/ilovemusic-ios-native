@@ -53,3 +53,15 @@ Launch arguments for deterministic screens: `-startTab stations|favorites|search
   `AVAudioSession.outputVolume` via KVO, so hardware keys stay in sync.
 - Player mesh colours are derived from the artwork pixels (`PaletteExtractor`) and crossfade on
   track change; Reduce Transparency falls back to an opaque canvas.
+
+## APIs and verification gaps (round 2)
+
+iOS 27 specific: `AVAudioSession.didBecomeInactiveNotification` and
+`resumptionRecommendationNotification` (interruption handling, replaces the deprecated
+`InterruptionType` path). Everything else is iOS 26 Liquid Glass (`glassEffect`, `GlassEffectContainer`,
+`tabViewBottomAccessory`) plus system SwiftUI (`UnevenRoundedRectangle`, `Menu`, `ShareLink`,
+`presentationDetents`, `symbolEffect`), rendered with the iOS 27 glass appearance automatically.
+
+Not verifiable in CI: hardware volume keys, lock-screen/Control Center, AirPlay routing, the
+drag feel of the sheet, marquee motion, menu actions and sleep-timer expiry. Screenshots cover
+layout, logos, paused scale state, station sheet, light mode, XXL text and Reduce Transparency.
