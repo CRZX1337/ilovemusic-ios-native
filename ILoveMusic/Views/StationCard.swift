@@ -7,7 +7,10 @@ struct StationCard: View {
     var onTap: () -> Void
     var onFavorite: () -> Void
 
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @Environment(\.glassReduce) private var glassReduce
+
+    private var reduceTransparency: Bool { systemReduceTransparency || glassReduce }
     @GestureState private var pressed = false
 
     var body: some View {

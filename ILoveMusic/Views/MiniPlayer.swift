@@ -6,7 +6,10 @@ struct MiniPlayer: View {
     var namespace: Namespace.ID
 
     @Environment(RadioPlayer.self) private var player
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @Environment(\.glassReduce) private var glassReduce
+
+    private var reduceTransparency: Bool { systemReduceTransparency || glassReduce }
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
     private var title: String {
@@ -68,5 +71,14 @@ struct MiniPlayer: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            withAnimation(Theme.softSpring) { isExpanded = true }
+            Haptics.tap()
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: "Open player") {
+            withAnimation(Theme.softSpring) { isExpanded = true }
+        }
     }
 }

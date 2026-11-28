@@ -7,7 +7,10 @@ struct PlayerView: View {
 
     @Environment(RadioPlayer.self) private var player
     @Environment(FavoritesStore.self) private var favorites
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @Environment(\.glassReduce) private var glassReduce
+
+    private var reduceTransparency: Bool { systemReduceTransparency || glassReduce }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var dragOffset: CGFloat = 0
     @ScaledMetric(relativeTo: .largeTitle) private var artworkSide: CGFloat = 318

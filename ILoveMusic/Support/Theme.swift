@@ -96,3 +96,15 @@ struct AmbientBackground: View {
             .position(point)
     }
 }
+
+private struct GlassReduceKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// Launch-argument override so CI can screenshot the Reduce Transparency fallback.
+    var glassReduce: Bool {
+        get { self[GlassReduceKey.self] }
+        set { self[GlassReduceKey.self] = newValue }
+    }
+}

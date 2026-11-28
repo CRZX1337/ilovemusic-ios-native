@@ -77,7 +77,10 @@ struct GlassIconButton: View {
     var accessibilityLabel: String
     var action: () -> Void
 
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @Environment(\.glassReduce) private var glassReduce
+
+    private var reduceTransparency: Bool { systemReduceTransparency || glassReduce }
     @State private var pressed = false
 
     var body: some View {
@@ -123,7 +126,10 @@ struct AirPlayButton: UIViewRepresentable {
 
 struct VolumeSlider: View {
     @Binding var volume: Double
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @Environment(\.glassReduce) private var glassReduce
+
+    private var reduceTransparency: Bool { systemReduceTransparency || glassReduce }
 
     var body: some View {
         HStack(spacing: 12) {
