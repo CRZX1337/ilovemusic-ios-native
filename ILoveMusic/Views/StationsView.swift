@@ -68,7 +68,7 @@ struct StationsView: View {
                         player.play(station)
                         Haptics.tap()
                     } label: {
-                        StationArtwork(station: station)
+                        StationLogo(station: station)
                             .frame(width: 300, height: 168)
                             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                             .overlay(alignment: .bottomLeading) {

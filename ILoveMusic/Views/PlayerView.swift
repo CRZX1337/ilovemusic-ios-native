@@ -92,11 +92,11 @@ struct PlayerView: View {
                     if let image = phase.image {
                         image.resizable().scaledToFill()
                     } else {
-                        StationArtwork(station: station)
+                        StationLogo(station: station)
                     }
                 }
             } else {
-                StationArtwork(station: station)
+                StationLogo(station: station)
             }
         }
         .frame(width: artworkSide, height: artworkSide)

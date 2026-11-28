@@ -10,6 +10,7 @@ struct Station: Identifiable, Hashable {
     let tagline: String
     let category: String
     let streamURL: URL
+    let logoURL: URL?
     let glyph: String
     let gradient: [Color]
 
@@ -33,6 +34,7 @@ enum StationLibrary {
             tagline: "Hands up, nonstop",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilove2dance/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilove2dance2_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF7A45"),
@@ -48,6 +50,7 @@ enum StationLibrary {
             tagline: "Peak-time energy",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovebass/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_ilovebasshbz4ohneicon_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF9E2C"),
@@ -63,6 +66,7 @@ enum StationLibrary {
             tagline: "Club ready around the clock",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_dance-2023-jahrescharts/?context=fHA6LTE=")!,
+            logoURL: nil,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF5F6D"),
@@ -78,6 +82,7 @@ enum StationLibrary {
             tagline: "Hands up, nonstop",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovedancehistory/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovedancehistory1_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF7A45"),
@@ -93,6 +98,7 @@ enum StationLibrary {
             tagline: "Peak-time energy",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovehardstyle/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_ilovehardstyle_2_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF9E2C"),
@@ -108,6 +114,7 @@ enum StationLibrary {
             tagline: "Hands up, nonstop",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovemainstagemadness/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_mainstagemadness1_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF7A45"),
@@ -123,6 +130,7 @@ enum StationLibrary {
             tagline: "Peak-time energy",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovemashup/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm_2024_ilovemashup1x1_01_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF9E2C"),
@@ -138,6 +146,7 @@ enum StationLibrary {
             tagline: "Club ready around the clock",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovepartyhard/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovepartyhard2_440x440.jpg")!,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF5F6D"),
@@ -153,6 +162,7 @@ enum StationLibrary {
             tagline: "Hands up, nonstop",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-itomorrowland_one_world_radio_germany/")!,
+            logoURL: nil,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF7A45"),
@@ -168,6 +178,7 @@ enum StationLibrary {
             tagline: "Club ready around the clock",
             category: "Dance",
             streamURL: URL(string: "https://play.ilovemusic.de/supercandy/")!,
+            logoURL: nil,
             glyph: "bolt.fill",
             gradient: [
                 Color(hex: "#FF5F6D"),
@@ -183,6 +194,7 @@ enum StationLibrary {
             tagline: "Heavy rotation rap",
             category: "Hip Hop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovehiphop/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovehiphop1x1_1_440x440.jpg")!,
             glyph: "mic.fill",
             gradient: [
                 Color(hex: "#6C5CE7"),
@@ -198,6 +210,7 @@ enum StationLibrary {
             tagline: "Heavy rotation rap",
             category: "Hip Hop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_hiphop-2023-jahrescharts/?context=fHA6LTE=")!,
+            logoURL: nil,
             glyph: "mic.fill",
             gradient: [
                 Color(hex: "#6C5CE7"),
@@ -213,6 +226,7 @@ enum StationLibrary {
             tagline: "New school heat",
             category: "Hip Hop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovehiphophistory/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovehiphophistory1x1_01_440x440.jpg")!,
             glyph: "mic.fill",
             gradient: [
                 Color(hex: "#4B6BFF"),
@@ -228,6 +242,7 @@ enum StationLibrary {
             tagline: "Bars only, no filler",
             category: "Hip Hop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_iloveusonlyrapradio/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_iloveusonly1x1_01_440x440.jpg")!,
             glyph: "mic.fill",
             gradient: [
                 Color(hex: "#8E7BFF"),
@@ -243,6 +258,7 @@ enum StationLibrary {
             tagline: "Deutschrap, first",
             category: "Deutschrap",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovedeutschrapbeste/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovedeutschrapbeste2_440x440.jpg")!,
             glyph: "text.quote",
             gradient: [
                 Color(hex: "#B6FF3C"),
@@ -258,6 +274,7 @@ enum StationLibrary {
             tagline: "Beste Tracks, keine Pause",
             category: "Deutschrap",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovedeutschrapfirst/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovedeutschrapfirst1x1_02_440x440.jpg")!,
             glyph: "text.quote",
             gradient: [
                 Color(hex: "#E9FF57"),
@@ -273,6 +290,7 @@ enum StationLibrary {
             tagline: "Loud and unpolished",
             category: "Rock",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_iloveradiorock/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_iloveradiorock2_440x440.jpg")!,
             glyph: "guitars.fill",
             gradient: [
                 Color(hex: "#FF3B30"),
@@ -288,6 +306,7 @@ enum StationLibrary {
             tagline: "Pop that stays",
             category: "Pop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovenewpop/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_biggestpophits1x1_01_440x440.jpg")!,
             glyph: "sparkles",
             gradient: [
                 Color(hex: "#FF6FB5"),
@@ -303,6 +322,7 @@ enum StationLibrary {
             tagline: "Pop that stays",
             category: "Pop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-ilovekpop/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_ilovekpop2_440x440.jpg")!,
             glyph: "sparkles",
             gradient: [
                 Color(hex: "#FF6FB5"),
@@ -318,6 +338,7 @@ enum StationLibrary {
             tagline: "Big hooks, bigger choruses",
             category: "Pop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovesugarradio/")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/hosts2024_robinschulz_440x440.jpg")!,
             glyph: "sparkles",
             gradient: [
                 Color(hex: "#FF8FD0"),
@@ -333,6 +354,7 @@ enum StationLibrary {
             tagline: "Chart pop nonstop",
             category: "Pop",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovetrashpop/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovetrashpop4_440x440.jpg")!,
             glyph: "sparkles",
             gradient: [
                 Color(hex: "#FFD166"),
@@ -348,6 +370,7 @@ enum StationLibrary {
             tagline: "Slow down a little",
             category: "Chill",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovechillhop/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovechillhopmusic1_440x440.jpg")!,
             glyph: "leaf.fill",
             gradient: [
                 Color(hex: "#3CC8C8"),
@@ -363,6 +386,7 @@ enum StationLibrary {
             tagline: "Soft focus sounds",
             category: "Chill",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-ichillout_beats/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovechilloutbeats3_440x440.jpg")!,
             glyph: "leaf.fill",
             gradient: [
                 Color(hex: "#5EE0C8"),
@@ -378,6 +402,7 @@ enum StationLibrary {
             tagline: "Slow down a little",
             category: "Chill",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovemusicandchill/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovemusic_chill10_440x440.jpg")!,
             glyph: "leaf.fill",
             gradient: [
                 Color(hex: "#3CC8C8"),
@@ -393,6 +418,7 @@ enum StationLibrary {
             tagline: "Soft focus sounds",
             category: "Chill",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovethebeach/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovethebeach3_440x440.jpg")!,
             glyph: "leaf.fill",
             gradient: [
                 Color(hex: "#5EE0C8"),
@@ -408,6 +434,7 @@ enum StationLibrary {
             tagline: "Wind down, stay a while",
             category: "Chill",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovethesun/?context=fHA6LTE=")!,
+            logoURL: nil,
             glyph: "leaf.fill",
             gradient: [
                 Color(hex: "#3AA0FF"),
@@ -423,6 +450,7 @@ enum StationLibrary {
             tagline: "Back when it was better",
             category: "Throwbacks",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilove2000throwbacks/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilove2000throwbacks_1_440x440.jpg")!,
             glyph: "clock.arrow.circlepath",
             gradient: [
                 Color(hex: "#5E8BFF"),
@@ -438,6 +466,7 @@ enum StationLibrary {
             tagline: "Songs you forgot you loved",
             category: "Throwbacks",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilove2010throwbacks/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilove2010throwbacks_1_440x440.jpg")!,
             glyph: "clock.arrow.circlepath",
             gradient: [
                 Color(hex: "#A56BFF"),
@@ -453,6 +482,7 @@ enum StationLibrary {
             tagline: "Songs you forgot you loved",
             category: "Throwbacks",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovehitshistory/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovehitshistory1x1_01_440x440.jpg")!,
             glyph: "clock.arrow.circlepath",
             gradient: [
                 Color(hex: "#A56BFF"),
@@ -468,6 +498,7 @@ enum StationLibrary {
             tagline: "One decade at a time",
             category: "Throwbacks",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovethe90s/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovethe90s_2_440x440.jpg")!,
             glyph: "clock.arrow.circlepath",
             gradient: [
                 Color(hex: "#7C6BFF"),
@@ -483,6 +514,7 @@ enum StationLibrary {
             tagline: "The ones everybody knows",
             category: "Hits",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovegreatesthits/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovegreatesthits_440x440.jpg")!,
             glyph: "chart.bar.fill",
             gradient: [
                 Color(hex: "#FF4D8D"),
@@ -498,6 +530,7 @@ enum StationLibrary {
             tagline: "Hits on repeat",
             category: "Hits",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_hits-2023-jahrescharts/?context=fHA6LTE=")!,
+            logoURL: nil,
             glyph: "chart.bar.fill",
             gradient: [
                 Color(hex: "#FF7A7A"),
@@ -513,6 +546,7 @@ enum StationLibrary {
             tagline: "Hits on repeat",
             category: "Hits",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovemalle/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2025_ilovemalle1ohne_440x440.jpg")!,
             glyph: "chart.bar.fill",
             gradient: [
                 Color(hex: "#FF7A7A"),
@@ -528,6 +562,7 @@ enum StationLibrary {
             tagline: "The ones everybody knows",
             category: "Hits",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovetop100charts/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovetop100charts7_440x440.jpg")!,
             glyph: "chart.bar.fill",
             gradient: [
                 Color(hex: "#FF4D8D"),
@@ -543,6 +578,7 @@ enum StationLibrary {
             tagline: "Nothing but singles",
             category: "Hits",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_iloveworkout/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_iloveworkout1x1_05_440x440.jpg")!,
             glyph: "chart.bar.fill",
             gradient: [
                 Color(hex: "#FF5F6D"),
@@ -558,6 +594,7 @@ enum StationLibrary {
             tagline: "Nothing but singles",
             category: "Hits",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_ilovexmas/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_crangerweihnachtszauber2_quadrat_440x440.jpg")!,
             glyph: "chart.bar.fill",
             gradient: [
                 Color(hex: "#FF5F6D"),
@@ -573,6 +610,7 @@ enum StationLibrary {
             tagline: "Three seconds is enough",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-hitquiz1/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#7AE582"),
@@ -588,6 +626,7 @@ enum StationLibrary {
             tagline: "Play along live",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-hitquiz2/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#37D3A3"),
@@ -603,6 +642,7 @@ enum StationLibrary {
             tagline: "Guess the track",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-hitquiz3/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#3DDC97"),
@@ -618,6 +658,7 @@ enum StationLibrary {
             tagline: "Three seconds is enough",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-hitquiz4/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#7AE582"),
@@ -633,6 +674,7 @@ enum StationLibrary {
             tagline: "Play along live",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-hitquiz5/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#37D3A3"),
@@ -648,6 +690,7 @@ enum StationLibrary {
             tagline: "Guess the track",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-hitquiz6/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#3DDC97"),
@@ -663,6 +706,7 @@ enum StationLibrary {
             tagline: "Guess the track",
             category: "Quiz",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-ihit-quiz/mp3-192/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_ilovehitquiz2_1x1_440x440.jpg")!,
             glyph: "questionmark.circle.fill",
             gradient: [
                 Color(hex: "#3DDC97"),
@@ -678,6 +722,7 @@ enum StationLibrary {
             tagline: "Live from the event",
             category: "Live",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-alaafradio/?context=fHA6LTE=")!,
+            logoURL: nil,
             glyph: "dot.radiowaves.left.and.right",
             gradient: [
                 Color(hex: "#8FA3B8"),
@@ -693,6 +738,7 @@ enum StationLibrary {
             tagline: "Worth a detour",
             category: "Spezial",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm_iloveradio/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2026_iloveradio1x1_white2_440x440.jpg")!,
             glyph: "waveform",
             gradient: [
                 Color(hex: "#FFB86B"),
@@ -708,6 +754,7 @@ enum StationLibrary {
             tagline: "Something different",
             category: "Spezial",
             streamURL: URL(string: "https://play.ilovemusic.de/ilm-buffelradio/?context=fHA6LTE=")!,
+            logoURL: URL(string: "https://ilovemusic.de/fileadmin/user_upload/ilm2024_ilovepartyhard2_440x440.jpg")!,
             glyph: "waveform",
             gradient: [
                 Color(hex: "#FFB86B"),

@@ -15,7 +15,7 @@ struct StationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            StationArtwork(station: station)
+            StationLogo(station: station)
                 .aspectRatio(1, contentMode: .fit)
                 .frame(maxWidth: .infinity)
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))

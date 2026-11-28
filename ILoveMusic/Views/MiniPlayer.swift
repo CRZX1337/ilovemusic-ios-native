@@ -22,7 +22,7 @@ struct MiniPlayer: View {
 
     var body: some View {
         HStack(spacing: 11) {
-            StationArtwork(station: station)
+            StationLogo(station: station)
                 .frame(width: 36, height: 36)
                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .matchedGeometryEffect(id: "artwork", in: namespace, isSource: !isExpanded)
