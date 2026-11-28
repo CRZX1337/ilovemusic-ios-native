@@ -1,7 +1,11 @@
+import AVFoundation
 import AVKit
+import MediaPlayer
+import Observation
 import SwiftUI
+import UIKit
 
-/// Deterministic gradient artwork per station: no network images, no third-party assets.
+/// Deterministic gradient artwork per station, used as logo placeholder and fallback.
 struct StationArtwork: View {
     let station: Station
     var showsGlyph = true
@@ -124,48 +128,138 @@ struct AirPlayButton: UIViewRepresentable {
     }
 }
 
-struct VolumeSlider: View {
-    @Binding var volume: Double
-    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
-    @Environment(\.glassReduce) private var glassReduce
+/// Bridges the hardware volume keys and a hidden `MPVolumeView` slider so the custom row
+/// reads and writes the *system* volume rather than AVPlayer's own gain.
+@MainActor
+@Observable
+final class SystemVolumeBridge {
+    var level: Double
+    private var slider: UISlider?
+    private var observation: NSKeyValueObservation?
+    private var isDragging = false
 
-    private var reduceTransparency: Bool { systemReduceTransparency || glassReduce }
+    init() {
+        let session = AVAudioSession.sharedInstance()
+        level = Double(session.outputVolume)
+        observation = session.observe(\.outputVolume, options: [.new]) { [weak self] _, change in
+            let newValue = Double(change.newValue ?? 0)
+            Task { @MainActor in
+                guard let self, !self.isDragging else { return }
+                self.level = newValue
+            }
+        }
+    }
+
+    func beginDrag() { isDragging = true }
+    func endDrag() { isDragging = false }
+
+    func attach(_ slider: UISlider) {
+        self.slider = slider
+        slider.value = Float(level)
+    }
+
+    func set(_ value: Double) {
+        let clamped = min(1, max(0, value))
+        level = clamped
+        slider?.value = Float(clamped)
+    }
+
+    var hiddenSlider: some View {
+        MPVolumeViewRepresentable(bridge: self)
+            .frame(width: 1, height: 1)
+            .opacity(0.02)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct MPVolumeViewRepresentable: UIViewRepresentable {
+    let bridge: SystemVolumeBridge
+
+    func makeUIView(context: Context) -> MPVolumeView {
+        let view = MPVolumeView(frame: CGRect(x: 0, y: 0, width: 1, height: 1))
+        view.showsRouteButton = false
+        DispatchQueue.main.async {
+            if let slider = view.subviews.compactMap({ $0 as? UISlider }).first {
+                bridge.attach(slider)
+            }
+        }
+        return view
+    }
+
+    func updateUIView(_ uiView: MPVolumeView, context: Context) {}
+}
+
+struct VolumeSlider: View {
+    @State private var bridge = SystemVolumeBridge()
+    @State private var dragging = false
+    @State private var lastEdge = -1
 
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "speaker.fill")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .frame(width: 20, alignment: .leading)
+
             GeometryReader { proxy in
                 let width = proxy.size.width
+                let fraction = CGFloat(bridge.level)
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(.white.opacity(reduceTransparency ? 0.16 : 0.10))
+                        .fill(.white.opacity(0.22))
+                        .frame(height: 4)
                     Capsule()
-                        .fill(.white.opacity(0.85))
-                        .frame(width: max(8, width * volume))
+                        .fill(.white.opacity(0.92))
+                        .frame(width: max(4, width * fraction), height: 4)
+                    Circle()
+                        .fill(.white)
+                        .frame(width: dragging ? 18 : 12, height: dragging ? 18 : 12)
+                        .shadow(color: .black.opacity(0.35), radius: dragging ? 6 : 3, y: 1)
+                        .offset(x: max(0, min(width - (dragging ? 18 : 12), width * fraction - (dragging ? 9 : 6))))
+                        .animation(.spring(response: 0.25, dampingFraction: 0.7), value: dragging)
                 }
-                .frame(height: 8)
+                .frame(height: 24)
                 .contentShape(Rectangle())
                 .gesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
-                            volume = min(1, max(0, value.location.x / max(width, 1)))
+                            if !dragging {
+                                dragging = true
+                                bridge.beginDrag()
+                                Haptics.tap()
+                            }
+                            let newValue = min(1, max(0, value.location.x / max(width, 1)))
+                            bridge.set(Double(newValue))
+                            let edge = newValue <= 0.001 ? 0 : (newValue >= 0.999 ? 1 : -1)
+                            if edge != lastEdge, edge >= 0 {
+                                lastEdge = edge
+                                UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                            }
+                        }
+                        .onEnded { _ in
+                            dragging = false
+                            bridge.endDrag()
+                            lastEdge = -1
                         }
                 )
             }
             .frame(height: 24)
+
             Image(systemName: "speaker.wave.3.fill")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .frame(width: 20, alignment: .trailing)
+
+            bridge.hiddenSlider
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Volume")
-        .accessibilityValue("\(Int(volume * 100)) percent")
+        .accessibilityValue("\(Int(bridge.level * 100)) percent")
         .accessibilityAdjustableAction { direction in
             switch direction {
-            case .increment: volume = min(1, volume + 0.1)
-            case .decrement: volume = max(0, volume - 0.1)
+            case .increment: bridge.set(bridge.level + 0.1)
+            case .decrement: bridge.set(bridge.level - 0.1)
             @unknown default: break
             }
         }

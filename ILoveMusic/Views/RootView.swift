@@ -30,6 +30,11 @@ struct RootView: View {
             .tabViewBottomAccessory {
                 if let station = player.current {
                     MiniPlayer(station: station, isExpanded: $isExpanded, namespace: playerNamespace)
+                } else {
+                    MiniPlayerPlaceholder(
+                        onPlay: { player.play(StationLibrary.all[0]) },
+                        onBrowse: { tab = .stations }
+                    )
                 }
             }
 

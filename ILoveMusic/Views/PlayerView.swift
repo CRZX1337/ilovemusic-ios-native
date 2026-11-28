@@ -166,10 +166,8 @@ struct PlayerView: View {
                     }
                 }
 
-                VolumeSlider(volume: Binding(get: { player.volume }, set: { player.volume = $0 }))
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 10)
-                    .glassSurface(reduceTransparency: reduceTransparency, shape: Capsule())
+                VolumeSlider()
+                    .padding(.top, 2)
 
                 HStack(spacing: 16) {
                     Button {
