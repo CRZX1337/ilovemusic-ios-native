@@ -80,6 +80,8 @@ struct StationsView: View {
                                     Text(station.shortName)
                                         .font(.title3.weight(.bold))
                                         .foregroundStyle(.white)
+                                        .lineLimit(2)
+                                        .minimumScaleFactor(0.75)
                                 }
                                 .padding(16)
                             }

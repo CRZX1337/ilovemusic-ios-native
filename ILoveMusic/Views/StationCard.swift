@@ -77,8 +77,13 @@ struct StationGrid: View {
 
     @Environment(RadioPlayer.self) private var player
     @Environment(FavoritesStore.self) private var favorites
-    @Namespace private var gridNamespace
-    private let columns = [GridItem(.adaptive(minimum: 148), spacing: 16)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var columns: [GridItem] {
+        typeSize.isAccessibilitySize
+            ? [GridItem(.flexible())]
+            : [GridItem(.adaptive(minimum: 148), spacing: 16)]
+    }
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 24) {
