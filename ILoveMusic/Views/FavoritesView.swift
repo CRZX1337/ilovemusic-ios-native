@@ -13,7 +13,7 @@ struct FavoritesView: View {
                     ScrollView {
                         StationGrid(stations: favorites.stations)
                             .padding(.horizontal, 20)
-                            .padding(.bottom, 32)
+                            .padding(.bottom, 118)
                     }
                 }
             }

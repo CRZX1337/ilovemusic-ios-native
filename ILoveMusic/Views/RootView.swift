@@ -9,6 +9,7 @@ enum AppTab: Hashable {
 struct RootView: View {
     @Environment(RadioPlayer.self) private var player
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
     @Namespace private var playerNamespace
     @State private var tab: AppTab = .stations
     @State private var isExpanded = false
@@ -40,6 +41,7 @@ struct RootView: View {
             }
         }
         .animation(Theme.softSpring, value: isExpanded)
+        .environment(\.accessibilityReduceTransparency, systemReduceTransparency || LaunchOptions.contains("-reduceTransparency"))
         .task {
             await handleLaunchOptions()
         }

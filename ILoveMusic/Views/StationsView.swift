@@ -23,7 +23,7 @@ struct StationsView: View {
                     footer
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 32)
+                .padding(.bottom, 118)
             }
             .background(AmbientBackground(colors: hero.first.map { $0.gradient } ?? [], intensity: 0.55))
             .navigationTitle("Stations")

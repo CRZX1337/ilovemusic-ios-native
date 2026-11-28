@@ -18,7 +18,7 @@ struct SearchView: View {
                 } else {
                     StationGrid(stations: results)
                         .padding(.horizontal, 20)
-                        .padding(.bottom, 32)
+                        .padding(.bottom, 118)
                 }
             }
             .background(AmbientBackground(colors: [Color(hex: "#8C7BFF")], intensity: 0.45))

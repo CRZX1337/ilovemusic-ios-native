@@ -83,6 +83,26 @@ jobs:
           sleep 6
           xcrun simctl io "$UDID" screenshot screenshots/04-search.png
 
+          launch -startTab stations -demoPlayer 1
+          sleep 7
+          xcrun simctl io "$UDID" screenshot screenshots/05-miniplayer.png
+
+          xcrun simctl ui "$UDID" appearance light
+          launch -startTab stations -demoPlayer 1
+          sleep 7
+          xcrun simctl io "$UDID" screenshot screenshots/06-light.png
+
+          xcrun simctl ui "$UDID" content_size extra-extra-extra-large
+          launch -startTab stations
+          sleep 7
+          xcrun simctl io "$UDID" screenshot screenshots/07-dynamic-type.png
+          xcrun simctl ui "$UDID" content_size medium
+
+          xcrun simctl ui "$UDID" appearance dark
+          launch -demoPlayer 1 -openPlayer 1 -reduceTransparency 1
+          sleep 8
+          xcrun simctl io "$UDID" screenshot screenshots/08-reduce-transparency.png
+
           launch -startTab stations
           sleep 3
           xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "ILoveMusic"' > out/app.log || true

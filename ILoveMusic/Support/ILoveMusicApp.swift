@@ -15,8 +15,7 @@ struct ILoveMusicApp: App {
             RootView()
                 .environment(player)
                 .environment(favorites)
-                .tint(.white)
-                .preferredColorScheme(.dark)
+                .tint(.primary)
                 .task {
                     player.favorites = favorites
                 }

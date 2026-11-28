@@ -23,7 +23,7 @@ struct PlayerView: View {
     var body: some View {
         ZStack {
             AmbientBackground(colors: station.gradient, intensity: 1.5)
-            LinearGradient(colors: [.black.opacity(0.05), .black.opacity(0.62)],
+            LinearGradient(colors: [.black.opacity(0.18), .black.opacity(0.78)],
                            startPoint: .top,
                            endPoint: .bottom)
                 .ignoresSafeArea()
@@ -145,14 +145,15 @@ struct PlayerView: View {
                     } label: {
                         Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                             .font(.system(size: 30, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.black)
                             .frame(width: 78, height: 78)
                             .contentShape(Circle())
                             .symbolEffect(.bounce, value: player.isPlaying)
                             .contentTransition(.symbolEffect(.replace))
                     }
-                    .buttonStyle(.glass)
+                    .buttonStyle(.glassProminent)
                     .buttonBorderShape(.circle)
+                    .tint(.white)
                     .glassEffectID("transport.play", in: namespace)
                     .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
 
