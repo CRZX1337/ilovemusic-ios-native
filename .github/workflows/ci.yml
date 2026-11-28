@@ -92,7 +92,7 @@ jobs:
           sleep 7
           xcrun simctl io "$UDID" screenshot screenshots/06-light.png
 
-          xcrun simctl ui "$UDID" content_size extra-extra-extra-large
+          xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
           launch -startTab stations
           sleep 7
           xcrun simctl io "$UDID" screenshot screenshots/07-dynamic-type.png

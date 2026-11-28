@@ -38,7 +38,7 @@ struct SearchView: View {
             Text("Browse by mood")
                 .font(.headline)
                 .padding(.horizontal, 20)
-            FlowGrid(items: StationLibrary.categories)
+            FlowGrid(items: StationLibrary.categories) { query = $0 }
                 .padding(.horizontal, 20)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -48,19 +48,26 @@ struct SearchView: View {
 
 private struct FlowGrid: View {
     let items: [String]
+    var onSelect: (String) -> Void
     private let columns = [GridItem(.adaptive(minimum: 104), spacing: 10)]
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
             ForEach(items, id: \.self) { item in
-                Text(item)
-                    .font(.subheadline.weight(.medium))
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                    .background(.white.opacity(0.07), in: Capsule())
-                    .overlay(Capsule().strokeBorder(.white.opacity(0.10), lineWidth: 1))
+                Button {
+                    onSelect(item)
+                    Haptics.selection()
+                } label: {
+                    Text(item)
+                        .font(.subheadline.weight(.medium))
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .background(.white.opacity(0.07), in: Capsule())
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.10), lineWidth: 1))
+                }
+                .buttonStyle(.plain)
             }
         }
     }
