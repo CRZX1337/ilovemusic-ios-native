@@ -145,6 +145,7 @@ struct PlayerView: View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 MarqueeText(text: title, font: .system(size: 22, weight: .bold), height: 28)
+                    .foregroundStyle(.white)
                 Text(subtitle)
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.65))
@@ -167,7 +168,6 @@ struct PlayerView: View {
                     Label("Share station", systemImage: "square.and.arrow.up")
                 }
                 Button {
-                    player.pause()
                     close()
                     onGoToStation()
                 } label: {
